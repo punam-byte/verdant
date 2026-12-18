@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
             <div className="space-y-2 text-[#A8C2B2]">
               <div>
                 <span className="text-[#FAF9F6] font-medium block">Nursery Lead & Coordinator</span>
-                <span className="text-[#D2DFD6]">Nitin Kushwaha</span>
+                <span className="text-[#D2DFD6]">Punam</span>
               </div>
               <div className="flex items-start gap-2 pt-1">
                 <MapPin className="w-3.5 h-3.5 text-[#52A374] shrink-0 mt-0.5" />
@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2 pt-1">
                 <Clock className="w-3.5 h-3.5 text-[#52A374] shrink-0" />
-                <span className="text-[#D2DFD6] font-mono">Helpline: +91 9837652655</span>
+                <span className="text-[#D2DFD6] font-mono">Helpline: +91 8320406768</span>
               </div>
             </div>
           </div>
@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
             © 2026 The Paradise Garden Service. Registered Hub: Mani Nagar, Pandesara, Surat.
           </div>
           <div className="flex items-center gap-4">
-            <span>Direct Line: +91 9837652655</span>
+            <span>Direct Line: +91 8320406768</span>
             <span>·</span>
             <span>Season 2026</span>
           </div>

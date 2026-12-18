@@ -31,8 +31,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onLogout,
 }) => {
   const [mode, setMode] = useState<'login' | 'register' | 'profile'>('login');
-  const [phoneInput, setPhoneInput] = useState(user.phone || '9837652655');
-  const [nameInput, setNameInput] = useState(user.name || 'Nitin Kushwaha');
+  const [phoneInput, setPhoneInput] = useState(user.phone || '8320406768');
+  const [nameInput, setNameInput] = useState(user.name || 'Punam');
   const [addressInput, setAddressInput] = useState(user.address || 'Mani Nagar, Pandesara, Surat');
   const [emailInput, setEmailInput] = useState(user.email || 'majumderp937@gmail.com');
   const [passwordInput, setPasswordInput] = useState('••••••••');
@@ -51,11 +51,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onLogin({
-      name: nameInput || 'Nitin Kushwaha',
-      phone: phoneInput || '9837652655',
+      name: nameInput || 'Punam',
+      phone: phoneInput || '8320406768',
       address: addressInput || 'Mani Nagar, Pandesara, Surat',
     });
-    setSuccessToast(`Welcome back, ${nameInput || 'Nitin Kushwaha'}!`);
+    setSuccessToast(`Welcome back, ${nameInput || 'Punam'}!`);
     setTimeout(() => {
       setSuccessToast(null);
       setMode('profile');
@@ -64,14 +64,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const handleQuickDemoLogin = () => {
     onLogin({
-      name: 'Nitin Kushwaha',
-      phone: '9837652655',
+      name: 'Punam',
+      phone: '8320406768',
       address: 'Mani Nagar, Pandesara, Surat',
     });
-    setNameInput('Nitin Kushwaha');
-    setPhoneInput('9837652655');
+    setNameInput('Punam');
+    setPhoneInput('8320406768');
     setAddressInput('Mani Nagar, Pandesara, Surat');
-    setSuccessToast('Signed in as Nitin Kushwaha (Surat Sanctuary Member 2026)');
+    setSuccessToast('Signed in as Punam (Surat Sanctuary Member 2026)');
     setTimeout(() => {
       setSuccessToast(null);
       setMode('profile');
@@ -263,7 +263,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           ) : (
             /* Login & Sign In Form */
             <div className="space-y-5">
-              {/* Quick Demo Login Preset Banner for Nitin Kushwaha */}
+              {/* Quick Demo Login Preset Banner for Punam */}
               <div className="p-4 rounded-2xl bg-[#F2F7F1] border border-[#DFECE0] space-y-2">
                 <div className="text-xs font-semibold text-[#1A3828] flex items-center justify-between">
                   <span>Fast One-Click Member Sign In:</span>
@@ -272,9 +272,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-[#465A4F]">
-                  <strong className="text-[#13241B]">Nitin Kushwaha</strong> · Mani Nagar, Pandesara, Surat
+                  <strong className="text-[#13241B]">Punam</strong> · Mani Nagar, Pandesara, Surat
                   <div className="text-[11px] text-[#6B7D72] font-mono mt-0.5">
-                    Phone: +91 9837652655 · Season 2026
+                    Phone: +91 8320406768 · Season 2026
                   </div>
                 </div>
                 <button
@@ -283,7 +283,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   className="w-full mt-1 py-2 text-xs font-semibold text-white bg-[#1A3828] hover:bg-[#254F39] rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Log In as Nitin Kushwaha</span>
+                  <span>Log In as Punam</span>
                 </button>
               </div>
 
@@ -298,7 +298,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Nitin Kushwaha"
+                      placeholder="e.g. Punam"
                       value={nameInput}
                       onChange={(e) => setNameInput(e.target.value)}
                       className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF9F6] border border-[#DCE4DA] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2D5A3F] text-[#13241B]"
@@ -315,7 +315,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <input
                       type="tel"
                       required
-                      placeholder="e.g. 9837652655"
+                      placeholder="e.g. 8320406768"
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value)}
                       className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF9F6] border border-[#DCE4DA] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2D5A3F] text-[#13241B]"

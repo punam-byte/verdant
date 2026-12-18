@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, Sprout, Grid3X3, Sparkles } from 'lucide-react';
+import { Sprout, Grid3X3, ShieldCheck, Truck, MessageSquareHeart } from 'lucide-react';
 
 interface HeroProps {
   onExplorePlants: () => void;
@@ -11,48 +11,67 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePlants, onOpenPlanner }) =>
     <section id="hero" className="relative pt-6 pb-16 md:pt-10 md:pb-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         {/* Main Hero Container */}
-        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#DCE4DA] bg-[#112419] text-white min-h-[580px] lg:min-h-[640px] flex flex-col justify-end">
+        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#DCE4DA] bg-[#112419] text-white min-h-[560px] lg:min-h-[620px] flex flex-col justify-end">
           {/* Background Conservatory Image with Rich Gradient Scrim */}
           <img
             src="/src/assets/images/hero_botanical_sanctuary_1794124721668.jpg"
-            alt="Historic Victorian glasshouse conservatory filled with tropical palms and tree ferns"
+            alt="Historic glasshouse conservatory filled with tropical palms, heirloom herbs, and flowering botanicals"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-center transform scale-[1.02] filter brightness-[0.88]"
+            className="absolute inset-0 w-full h-full object-cover object-center transform scale-[1.02] filter brightness-[0.86]"
           />
 
           {/* Measured Dark Scrim for Perfect 4.5:1+ WCAG Typography Contrast */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1811] via-[#0B1811]/60 to-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1811] via-[#0B1811]/65 to-black/25" />
 
           {/* Editorial Content Overlay */}
           <div className="relative z-10 p-8 sm:p-12 lg:p-16 max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#B5D8C3] font-semibold mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#52A374]"></span>
-              <span>Found in 2026 Collection · All Types of Plants in Indian Rupees (₹)</span>
+            <div className="text-xs uppercase tracking-widest text-[#B5D8C3] font-semibold mb-4">
+              2026 Nursery Collection · Surat & Pan-India Delivery · Prices in ₹ INR
             </div>
 
             <h1
-              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal leading-[1.15] tracking-tight text-[#FAF9F6] mb-6"
+              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal leading-[1.15] tracking-tight text-[#FAF9F6] mb-4"
               style={{ textWrap: 'balance' }}
             >
               Cultivating living sanctuaries: all types of plants & companion garden plans.
             </h1>
 
-            <div className="flex flex-wrap items-center gap-4 mt-8">
+            <p className="text-sm sm:text-base text-[#DCE8DF] max-w-xl font-light leading-relaxed mb-6">
+              Hand-acclimated Ayurvedic herbs, fragrant Indian blossoms, and rare collector foliage potted in peat-free organic soil—with instant SMS & Gmail order confirmation.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 mt-6">
               <button
                 onClick={onExplorePlants}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#13241B] bg-[#FAF9F6] hover:bg-white rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#13241B] bg-[#FAF9F6] hover:bg-white rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap shrink-0"
               >
                 <Sprout className="w-4 h-4 text-[#2D5A3F]" />
-                <span>Explore All Types of Plants (₹ INR)</span>
+                <span>Explore Plants (₹ INR)</span>
               </button>
 
               <button
                 onClick={onOpenPlanner}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium text-white bg-[#1A3828]/80 hover:bg-[#1A3828] backdrop-blur-md border border-[#446A55] rounded-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium text-white bg-[#1A3828]/85 hover:bg-[#1A3828] backdrop-blur-md border border-[#446A55] rounded-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap shrink-0"
               >
                 <Grid3X3 className="w-4 h-4 text-[#88C5A0]" />
-                <span>All Types of Garden Plans</span>
+                <span>Design Garden Plan</span>
               </button>
+            </div>
+
+            {/* Clean Customer Trust Strip */}
+            <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#C8DCD0]">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#88C5A0]" />
+                <span>14-Day Healthy Root Guarantee</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Truck className="w-4 h-4 text-[#88C5A0]" />
+                <span>Free Courier on Orders ₹999+</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MessageSquareHeart className="w-4 h-4 text-[#88C5A0]" />
+                <span>Instant Customer Order Reply Alerts</span>
+              </span>
             </div>
           </div>
         </div>
@@ -71,12 +90,12 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePlants, onOpenPlanner }) =>
 
           <div>
             <div className="text-2xl sm:text-3xl font-serif font-bold text-[#1A3828] tabular-nums">
-              2026
+              1,240+
             </div>
             <div className="text-xs sm:text-sm text-[#465A4F] mt-1">
-              Found in 2026 Collection
+              Happy Homes in 2026
             </div>
-            <div className="text-[11px] text-[#788E81] mt-0.5">Certified 2026 propagation season</div>
+            <div className="text-[11px] text-[#788E81] mt-0.5">4.9 ★ verified gardener satisfaction</div>
           </div>
 
           <div>
@@ -94,9 +113,9 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePlants, onOpenPlanner }) =>
               Surat Hub
             </div>
             <div className="text-xs sm:text-sm text-[#465A4F] mt-1">
-              Nitin Kushwaha (Lead)
+              Punam (Nursery Lead)
             </div>
-            <div className="text-[11px] text-[#788E81] mt-0.5">Mani Nagar, Pandesara · 9837652655</div>
+            <div className="text-[11px] text-[#788E81] mt-0.5">Mani Nagar, Pandesara · 8320406768</div>
           </div>
         </div>
       </div>

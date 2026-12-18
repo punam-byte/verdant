@@ -1,5 +1,4 @@
 import React from 'react';
-import { ShoppingBag, Calendar, Compass, Bell, Mail } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
@@ -13,20 +12,12 @@ interface NavbarProps {
   notificationCount: number;
   userName?: string;
   isLoggedIn: boolean;
+  isGmailConnected?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   setActiveSection,
-  cartCount,
-  openCart,
-  openBookingModal,
-  openAuthModal,
-  openNotifications,
-  openGmailHub,
-  notificationCount,
-  userName,
-  isLoggedIn,
 }) => {
   const scrollTo = (id: string) => {
     setActiveSection(id);
@@ -95,75 +86,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             Conservatory Tours
           </button>
         </nav>
-
-        {/* Zone 3: 1 primary action & member auth */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          {/* Gmail Integration Hub Trigger */}
-          <button
-            onClick={openGmailHub}
-            aria-label="Open Gmail integration hub"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#13241B] bg-white hover:bg-[#F2F5F0] border border-[#DCE4DA] transition-all shadow-xs"
-            title="Open Gmail Workspace Integration (majumderp937@gmail.com)"
-          >
-            <div className="w-4 h-4 rounded-full bg-[#EA4335] text-white flex items-center justify-center text-[9px] font-bold">
-              M
-            </div>
-            <span className="hidden sm:inline">Gmail</span>
-          </button>
-
-          {/* Notification Center Trigger */}
-          <button
-            onClick={openNotifications}
-            aria-label="View SMS and email notifications"
-            className="relative p-2 rounded-lg text-[#465A4F] hover:text-[#13241B] hover:bg-[#F2F5F0] transition-colors border border-transparent hover:border-[#DCE4DA]"
-            title="View Dispatched SMS (9837652655) & Email (majumderp937@gmail.com)"
-          >
-            <Bell className="w-5 h-5" />
-            {notificationCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-[#1A3828] text-white text-[10px] font-bold rounded-full flex items-center justify-center tabular-nums">
-                {notificationCount}
-              </span>
-            )}
-          </button>
-
-          <button
-            onClick={openAuthModal}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-              isLoggedIn
-                ? 'bg-[#EAEFE8] text-[#1A3828] hover:bg-[#DCE4DA]'
-                : 'text-[#465A4F] hover:text-[#13241B] hover:bg-[#F2F5F0]'
-            }`}
-          >
-            <span className="w-5 h-5 rounded-full bg-[#1A3828] text-white flex items-center justify-center text-[10px]">
-              {isLoggedIn && userName ? userName.slice(0, 1) : '👤'}
-            </span>
-            <span className="hidden sm:inline">
-              {isLoggedIn ? (userName || 'Nitin Kushwaha') : 'Login'}
-            </span>
-          </button>
-
-          <button
-            onClick={openBookingModal}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1A3828] bg-[#EAEFE8] hover:bg-[#DCE4DA] rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <Calendar className="w-3.5 h-3.5" />
-            <span>Book Visit</span>
-          </button>
-
-          <button
-            onClick={openCart}
-            aria-label="View plant bag"
-            className="relative inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1A3828] hover:bg-[#254F39] rounded-lg transition-all shadow-sm hover:shadow whitespace-nowrap shrink-0 active:scale-95"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Plant Bag</span>
-            {cartCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.2 bg-[#44825D] text-white text-[11px] font-bold rounded-full tabular-nums">
-                {cartCount}
-              </span>
-            )}
-          </button>
-        </div>
       </div>
     </header>
   );

@@ -26,7 +26,7 @@ export const CONSERVATORY_EVENTS: ConservatoryEvent[] = [
       'Fresh botanical Krishna Tulsi & ginger herbal tisane tasting',
       'Complimentary potted nursery sapling in terracotta pot'
     ],
-    instructor: 'Nitin Kushwaha & Resident Horticulturist Team'
+    instructor: 'Punam & Resident Horticulturist Team'
   },
   {
     id: 'rare-aroid-propagation',
@@ -42,7 +42,7 @@ export const CONSERVATORY_EVENTS: ConservatoryEvent[] = [
       'Sterile scalpels and organic rooting hormone kit supplied',
       'Mastering humidity domes and coco propagation boxes'
     ],
-    instructor: 'Julian Vance & Nitin Kushwaha'
+    instructor: 'Julian Vance & Punam'
   },
   {
     id: 'living-moss-terrarium',

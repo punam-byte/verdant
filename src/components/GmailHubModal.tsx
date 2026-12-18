@@ -21,6 +21,7 @@ import {
   sendGmailMessage,
   listGmailMessages,
   fetchGmailMessageDetails,
+  initAuth,
   GmailProfile,
   GmailMessageSummary,
 } from '../services/gmail';
@@ -28,7 +29,16 @@ import {
 interface GmailHubModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onEmailSentNotice?: (details: { to: string; subject: string; body: string; id: string }) => void;
+  onEmailSentNotice?: (details: {
+    to: string;
+    subject: string;
+    body: string;
+    id: string;
+    threadId?: string;
+    fromEmail?: string;
+  }) => void;
+  onOpenNotifications?: () => void;
+  onConnectionChange?: (connected: boolean, email?: string) => void;
   defaultRecipient?: string;
   defaultSubject?: string;
   defaultBody?: string;
@@ -38,6 +48,8 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
   isOpen,
   onClose,
   onEmailSentNotice,
+  onOpenNotifications,
+  onConnectionChange,
   defaultRecipient = 'majumderp937@gmail.com',
   defaultSubject = 'Order & Botanical Sanctuary Update - The Paradise Garden Service',
   defaultBody = '',
@@ -55,7 +67,7 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
   const [subject, setSubject] = useState<string>(defaultSubject);
   const [body, setBody] = useState<string>(
     defaultBody ||
-      `Dear Sanctuary Member,\n\nGreetings from The Paradise Garden Service (Surat Chapter, 2026).\n\nYour heirloom botanical collection and raised bed planning details are synchronized.\nPrimary Contact: Nitin Kushwaha (+91 9837652655)\nStation: Mani Nagar, Pandesara, Surat, Gujarat.\n\nWarm regards,\nThe Paradise Garden Service Team`
+      `Dear Sanctuary Member,\n\nGreetings from The Paradise Garden Service (Surat Chapter, 2026).\n\nYour heirloom botanical collection and raised bed planning details are synchronized.\nPrimary Contact: Punam (+91 8320406768)\nStation: Mani Nagar, Pandesara, Surat, Gujarat.\n\nWarm regards,\nThe Paradise Garden Service Team`
   );
   const [isSending, setIsSending] = useState<boolean>(false);
   const [sendSuccessId, setSendSuccessId] = useState<string | null>(null);
@@ -74,6 +86,24 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
     if (defaultBody) setBody(defaultBody);
   }, [defaultRecipient, defaultSubject, defaultBody]);
 
+  // Listen to Firebase Auth state changes to keep in-memory token synchronized
+  useEffect(() => {
+    const unsubscribe = initAuth(
+      (user, accessToken) => {
+        setCurrentUser(user);
+        setToken(accessToken);
+        onConnectionChange?.(true, user.email || undefined);
+      },
+      () => {
+        setCurrentUser(null);
+        setToken(null);
+        setProfile(null);
+        onConnectionChange?.(false);
+      }
+    );
+    return () => unsubscribe();
+  }, [onConnectionChange]);
+
   const handleSignIn = async () => {
     setIsSigningIn(true);
     setAuthError(null);
@@ -82,6 +112,7 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
       if (res) {
         setCurrentUser(res.user);
         setToken(res.accessToken);
+        onConnectionChange?.(true, res.user.email || undefined);
         loadProfileAndMessages(res.accessToken);
       }
     } catch (err: any) {
@@ -98,6 +129,7 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
     setToken(null);
     setProfile(null);
     setMessages([]);
+    onConnectionChange?.(false);
   };
 
   const loadProfileAndMessages = async (accessToken: string) => {
@@ -157,6 +189,8 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
           subject,
           body,
           id: result.id,
+          threadId: result.threadId,
+          fromEmail: currentUser?.email || profile?.emailAddress || undefined,
         });
       }
 
@@ -174,17 +208,17 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
     if (type === 'order') {
       setSubject('Order Confirmation & Nursery Receipt - The Paradise Garden Service');
       setBody(
-        `Dear Nitin Kushwaha,\n\nYour heirloom botanical specimens order has been confirmed at The Paradise Garden Service Surat Hub.\n\nORDER SUMMARY:\n• Reference: PGS-ORD-2026\n• Destination: Mani Nagar, Pandesara, Surat\n• Total: ₹1,897 (Paid via UPI/Card)\n• Contact: +91 9837652655\n\nAll specimens are potted in peat-free organic substrate with beneficial mycorrhizal root inoculants.\n\nWarm regards,\nThe Paradise Garden Service`
+        `Dear Punam,\n\nYour heirloom botanical specimens order has been confirmed at The Paradise Garden Service Surat Hub.\n\nORDER SUMMARY:\n• Reference: PGS-ORD-2026\n• Destination: Mani Nagar, Pandesara, Surat\n• Total: ₹1,897 (Paid via UPI/Card)\n• Contact: +91 8320406768\n\nAll specimens are potted in peat-free organic substrate with beneficial mycorrhizal root inoculants.\n\nWarm regards,\nThe Paradise Garden Service`
       );
     } else if (type === 'workshop') {
       setSubject('Conservatory Tour & Masterclass Pass - The Paradise Garden Service');
       setBody(
-        `Dear Nitin Kushwaha,\n\nYour digital pass for the Victorian Glasshouse Masterclass is ready.\n\nPASS DETAILS:\n• Code: PGS-PASS-884920\n• Session: High-Humidity Tropical Canopy Tour\n• Location: The Paradise Garden Glasshouse Pavilion, Pandesara, Surat\n• Attendees: 2 Guests\n\nPlease present this email at the pavilion entrance upon arrival.\n\nThe Paradise Garden Service Team`
+        `Dear Punam,\n\nYour digital pass for the Victorian Glasshouse Masterclass is ready.\n\nPASS DETAILS:\n• Code: PGS-PASS-884920\n• Session: High-Humidity Tropical Canopy Tour\n• Location: The Paradise Garden Glasshouse Pavilion, Pandesara, Surat\n• Contact: +91 8320406768\n• Attendees: 2 Guests\n\nPlease present this email at the pavilion entrance upon arrival.\n\nThe Paradise Garden Service Team`
       );
     } else if (type === 'clinic') {
       setSubject('Plant Clinic Diagnostic Report & Foliage Prescription');
       setBody(
-        `Hello Nitin Kushwaha,\n\nHere is your custom diagnostic evaluation from our resident botanist:\n\nDIAGNOSIS:\n• Suspected Condition: Early Chlorosis / Substrate Moisture Imbalance\n• Recommended Remedy: Neem organic oil emulsion with wood ash foliar spray\n• Watering Interval: 4–5 days in Surat climate\n\nQuestions? Reach our nursery hotline at +91 9837652655.\n\nThe Paradise Garden Service Clinic`
+        `Hello Punam,\n\nHere is your custom diagnostic evaluation from our resident botanist:\n\nDIAGNOSIS:\n• Suspected Condition: Early Chlorosis / Substrate Moisture Imbalance\n• Recommended Remedy: Neem organic oil emulsion with wood ash foliar spray\n• Watering Interval: 4–5 days in Surat climate\n\nQuestions? Reach our nursery hotline at +91 8320406768.\n\nThe Paradise Garden Service Clinic`
       );
     }
   };
@@ -445,11 +479,25 @@ export const GmailHubModal: React.FC<GmailHubModalProps> = ({
 
                   {/* Success Banner */}
                   {sendSuccessId && (
-                    <div className="p-3 bg-[#EEF4ED] border border-[#C8DBC4] rounded-xl text-xs text-[#2D5A3F] flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 shrink-0" />
-                      <span>
-                        Success! Email dispatched to <strong>{toEmail}</strong> via Gmail API (Message ID: {sendSuccessId}).
-                      </span>
+                    <div className="p-3.5 bg-[#EEF4ED] border border-[#C8DBC4] rounded-xl text-xs text-[#2D5A3F] space-y-2">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 shrink-0" />
+                        <span>
+                          Email dispatched to <strong>{toEmail}</strong> via Gmail API (Message ID: {sendSuccessId}) and logged as a Verified Transmission.
+                        </span>
+                      </div>
+                      {onOpenNotifications && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onClose();
+                            onOpenNotifications();
+                          }}
+                          className="text-xs font-semibold text-[#1A3828] underline hover:text-[#2D5A3F]"
+                        >
+                          View Verified Transmission in Notification Center →
+                        </button>
+                      )}
                     </div>
                   )}
 
